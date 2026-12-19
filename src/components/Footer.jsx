@@ -7,7 +7,7 @@ function Footer({ goToPage }) {
           <div className="lg:pr-6">
             <div className="flex items-center gap-3">
               <div className="shrink-0 w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg p-1">
-                <img src="/pido-logo.jpg" alt="PIDO logo" className="h-12 w-full object-contain" />
+                <img src="/logo.png" alt="PIDO logo" className="h-12 w-full object-contain" />
               </div>
               <div><h3 className="text-lg font-black text-white">PIDO Ethiopia</h3><p className="text-[10px] uppercase tracking-[0.18em] text-emerald-400 font-bold mt-1">Equal Voices, Equal Choices</p></div>
             </div>
