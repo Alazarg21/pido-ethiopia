@@ -65,7 +65,7 @@ function Donate() {
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex animate-[fadeIn_0.7s_ease-out] items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-300">
-            <span>â™¥ï¸</span>
+            <span><svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-4.35-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.65-8 11-8 11Z"/></svg></span>
             Donation Portal
           </span>
 
@@ -108,7 +108,7 @@ function Donate() {
 
               <div className="relative p-7 text-center md:p-10">
                 <div className="mx-auto flex h-16 w-16 animate-[iconFloat_3s_ease-in-out_infinite] items-center justify-center rounded-2xl bg-emerald-100 text-3xl text-emerald-600 shadow-sm">
-                  â™¥ï¸
+                  <svg viewBox="0 0 24 24" className="h-9 w-9" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-4.35-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.65-8 11-8 11Z"/></svg>
                 </div>
 
                 <span className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
@@ -146,8 +146,7 @@ function Donate() {
                       >
                         {Number(item).toLocaleString()} ETB
                         {amount === item && (
-                          <span className="absolute right-2 top-1 text-xs">
-                            âœ“
+                          <span className="absolute right-2 top-1 text-xs"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
                           </span>
                         )}
                       </button>
@@ -164,11 +163,10 @@ function Donate() {
                   {amount
                     ? `Continue with ${Number(amount).toLocaleString()} ETB`
                     : "Select an Amount to Donate"}{" "}
-                  / á‹­áˆˆáŒáˆ±
                 </button>
 
                 <div className="mt-5 flex items-center justify-center gap-2 text-sm text-gray-400">
-                  <span>ðŸ”’</span>
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
                   Secure checkout powered by Chapa
                 </div>
               </div>
@@ -179,7 +177,7 @@ function Donate() {
 
               <div className="relative">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-200 bg-white text-3xl shadow-sm">
-                  â™¥ï¸
+                  <svg viewBox="0 0 24 24" className="h-8 w-8 text-emerald-600" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-4.35-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.65-8 11-8 11Z"/></svg>
                 </div>
 
                 <span className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
@@ -258,8 +256,12 @@ function Donate() {
                   onClick={chooseAnotherAmount}
                   className="mt-7 rounded-xl border border-emerald-200 bg-white px-6 py-3 font-bold text-emerald-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-100 disabled:opacity-50"
                 >
-                  â† Choose Another Amount
-                </button>
+                  <span className="inline-flex items-center gap-2">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M19 12H5m7 7-7-7 7-7"/>
+                    </svg>
+                    Choose another amount
+                  </span></button>
               </div>
             </div>
           )}

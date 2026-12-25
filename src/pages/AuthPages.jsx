@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   loginWithEmail,
   loginWithGoogle,
@@ -12,9 +12,11 @@ function AuthShell({ title, subtitle, children }) {
     <section className="min-h-[70vh] bg-slate-50 px-4 py-16">
       <div className="mx-auto max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-700 text-2xl font-black text-white shadow-lg">
-            P
-          </div>
+          <img
+  src="/logo.png"
+  alt="PIDO Ethiopia logo"
+  className="mx-auto mb-4 h-16 w-16 rounded-2xl bg-white p-1 object-contain shadow-lg"
+/>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
             {title}
           </h1>
