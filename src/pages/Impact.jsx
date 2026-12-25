@@ -30,7 +30,6 @@ function Impact() {
                 <div className={`mx-auto w-12 h-12 rounded-xl ${c.iconBg} ${c.iconText} flex items-center justify-center text-xl font-bold`}>{impact.icon}</div>
                 <div className={`mt-5 text-4xl md:text-5xl font-black ${c.number} tracking-tight`}>{impact.number}</div>
                 <div className="mt-3 text-xs md:text-sm font-bold uppercase tracking-wide text-gray-500">{impact.label}</div>
-                <div className="mt-4"><span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] md:text-xs font-bold bg-emerald-50 text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-current" />Impact</span></div>
               </article>
             );
           })}

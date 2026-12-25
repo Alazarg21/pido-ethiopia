@@ -1,11 +1,22 @@
-function Contact({ triggerModal }) {
+
+function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    triggerModal(
-      "Message Sent",
-      "Thank you for contacting PIDO Ethiopia. Your message has been submitted successfully."
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const message = formData.get("message");
+
+    const subject = encodeURIComponent("Website Contact - PIDO Ethiopia");
+
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     );
+
+    window.location.href = `mailto:info@pido-inclusive.org?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -36,7 +47,7 @@ function Contact({ triggerModal }) {
 
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8">
 
-          {/* ================= FORM ================= */}
+          {/* Contact Form */}
           <div className="bg-gray-50/70 rounded-2xl border border-gray-100 p-6 md:p-7">
 
             <div className="flex items-center gap-3 mb-6">
@@ -54,120 +65,84 @@ function Contact({ triggerModal }) {
               </div>
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5"
-            >
+            <form onSubmit={handleSubmit} className="space-y-5">
 
               {/* Full Name */}
               <div>
-                <label className="block text-slate-700 mb-1.5 text-sm font-semibold">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-slate-700 mb-1.5 text-sm font-semibold"
+                >
                   Full Name
                 </label>
 
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
                   required
+                  autoComplete="name"
                   placeholder="Enter your full name"
-                  className="
-                    w-full
-                    border border-gray-200
-                    bg-white
-                    rounded-xl
-                    px-4 py-3
-                    text-sm text-slate-900
-                    placeholder:text-gray-400
-                    focus:outline-none
-                    focus:ring-2 focus:ring-emerald-500/30
-                    focus:border-emerald-500
-                    transition-all duration-300
-                  "
+                  className="w-full border border-gray-200 bg-white rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all duration-300"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-slate-700 mb-1.5 text-sm font-semibold">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-slate-700 mb-1.5 text-sm font-semibold"
+                >
                   Email Address
                 </label>
 
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
                   required
+                  autoComplete="email"
                   placeholder="Enter your email address"
-                  className="
-                    w-full
-                    border border-gray-200
-                    bg-white
-                    rounded-xl
-                    px-4 py-3
-                    text-sm text-slate-900
-                    placeholder:text-gray-400
-                    focus:outline-none
-                    focus:ring-2 focus:ring-emerald-500/30
-                    focus:border-emerald-500
-                    transition-all duration-300
-                  "
+                  className="w-full border border-gray-200 bg-white rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all duration-300"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-slate-700 mb-1.5 text-sm font-semibold">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-slate-700 mb-1.5 text-sm font-semibold"
+                >
                   Message
                 </label>
 
                 <textarea
+                  id="contact-message"
+                  name="message"
                   rows="5"
                   required
                   placeholder="Write your message here..."
-                  className="
-                    w-full
-                    border border-gray-200
-                    bg-white
-                    rounded-xl
-                    px-4 py-3
-                    text-sm text-slate-900
-                    placeholder:text-gray-400
-                    resize-none
-                    focus:outline-none
-                    focus:ring-2 focus:ring-emerald-500/30
-                    focus:border-emerald-500
-                    transition-all duration-300
-                  "
+                  className="w-full border border-gray-200 bg-white rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-gray-400 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all duration-300"
                 ></textarea>
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
-                className="
-                  w-full
-                  bg-emerald-600
-                  text-white
-                  py-3
-                  rounded-xl
-                  font-bold
-                  shadow-sm
-                  hover:bg-emerald-700
-                  hover:shadow-lg
-                  hover:shadow-emerald-200
-                  hover:-translate-y-0.5
-                  transition-all duration-300
-                  flex items-center justify-center gap-2
-                "
+                className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold shadow-sm hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-200 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 Send Message
-                <span className="transition-transform duration-300">
-                  →
-                </span>
+                <span>→</span>
               </button>
 
+              <p className="text-xs text-gray-500 leading-5">
+                Your email application will open with your message prepared.
+                Review it and press Send to contact PIDO.
+              </p>
             </form>
           </div>
 
-
-          {/* ================= CONTACT DETAILS ================= */}
+          {/* Contact Details */}
           <div className="space-y-5">
 
             <div className="flex items-center gap-3 mb-2">
@@ -186,37 +161,16 @@ function Contact({ triggerModal }) {
               </div>
             </div>
 
-
-            {/* Head Office */}
+            {/* Headquarters */}
             <div className="group p-5 bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-100 border-l-4 border-emerald-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div className="flex gap-4">
                 <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                  ⌂
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-slate-900">
-                    Head Office
-                  </h4>
-
-                  <p className="text-sm text-gray-600 mt-1">
-                    Addis Ababa, Ethiopia
-                  </p>
-                </div>
-              </div>
-            </div>
-
-
-            {/* Tigray Hub */}
-            <div className="group p-5 bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-100 border-l-4 border-amber-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="flex gap-4">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
                   ⌖
                 </div>
 
                 <div>
                   <h4 className="font-bold text-slate-900">
-                    Tigray Field Operations Hub
+                    Headquarters
                   </h4>
 
                   <p className="text-sm text-gray-600 mt-1">
@@ -226,6 +180,24 @@ function Contact({ triggerModal }) {
               </div>
             </div>
 
+            {/* Sub-office */}
+            <div className="group p-5 bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-100 border-l-4 border-amber-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div className="flex gap-4">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                  ⌖
+                </div>
+
+                <div>
+                  <h4 className="font-bold text-slate-900">
+                    Sub-office
+                  </h4>
+
+                  <p className="text-sm text-gray-600 mt-1">
+                    Addis Ababa, Ethiopia
+                  </p>
+                </div>
+              </div>
+            </div>
 
             {/* Email */}
             <div className="group p-5 bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-100 border-l-4 border-emerald-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
@@ -240,15 +212,14 @@ function Contact({ triggerModal }) {
                   </h4>
 
                   <a
-                    href="mailto:berhanehad@gmail.com"
-                    className="text-sm text-emerald-600 hover:text-emerald-800 hover:underline mt-1 inline-block"
+                    href="mailto:info@pido-inclusive.org"
+                    className="text-sm text-emerald-600 hover:text-emerald-800 hover:underline mt-1 inline-block break-all"
                   >
-                    berhanehad@gmail.com
+                    info@pido-inclusive.org
                   </a>
                 </div>
               </div>
             </div>
-
 
             {/* Phone */}
             <div className="group p-5 bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-100 border-l-4 border-amber-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">

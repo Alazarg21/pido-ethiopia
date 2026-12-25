@@ -115,20 +115,6 @@ function Climate() {
                     }}
                   >
 
-                    {/* Number */}
-                    <div
-                      className={`
-                        absolute top-4 right-4 text-xs font-black
-                        ${
-                          isEmerald
-                            ? "text-emerald-200 group-hover:text-emerald-300"
-                            : "text-amber-200 group-hover:text-amber-100"
-                        }
-                      `}
-                    >
-                      0{index + 1}
-                    </div>
-
                     {/* Icon */}
                     <div
                       className={`

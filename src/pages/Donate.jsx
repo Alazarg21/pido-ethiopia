@@ -22,7 +22,7 @@ function Donate() {
     setError("");
 
     try {
-      const response = await fetch("/.netlify/functions/create-checkout", {
+      const response = await fetch(`${(import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "")}/api/payments/create-checkout`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -65,7 +65,7 @@ function Donate() {
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex animate-[fadeIn_0.7s_ease-out] items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-300">
-            <span>♥️</span>
+            <span>â™¥ï¸</span>
             Donation Portal
           </span>
 
@@ -108,7 +108,7 @@ function Donate() {
 
               <div className="relative p-7 text-center md:p-10">
                 <div className="mx-auto flex h-16 w-16 animate-[iconFloat_3s_ease-in-out_infinite] items-center justify-center rounded-2xl bg-emerald-100 text-3xl text-emerald-600 shadow-sm">
-                  ♥️
+                  â™¥ï¸
                 </div>
 
                 <span className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
@@ -147,7 +147,7 @@ function Donate() {
                         {Number(item).toLocaleString()} ETB
                         {amount === item && (
                           <span className="absolute right-2 top-1 text-xs">
-                            ✓
+                            âœ“
                           </span>
                         )}
                       </button>
@@ -164,11 +164,11 @@ function Donate() {
                   {amount
                     ? `Continue with ${Number(amount).toLocaleString()} ETB`
                     : "Select an Amount to Donate"}{" "}
-                  / ይለግሱ
+                  / á‹­áˆˆáŒáˆ±
                 </button>
 
                 <div className="mt-5 flex items-center justify-center gap-2 text-sm text-gray-400">
-                  <span>🔒</span>
+                  <span>ðŸ”’</span>
                   Secure checkout powered by Chapa
                 </div>
               </div>
@@ -179,7 +179,7 @@ function Donate() {
 
               <div className="relative">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-200 bg-white text-3xl shadow-sm">
-                  ♥️
+                  â™¥ï¸
                 </div>
 
                 <span className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
@@ -258,7 +258,7 @@ function Donate() {
                   onClick={chooseAnotherAmount}
                   className="mt-7 rounded-xl border border-emerald-200 bg-white px-6 py-3 font-bold text-emerald-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-100 disabled:opacity-50"
                 >
-                  ← Choose Another Amount
+                  â† Choose Another Amount
                 </button>
               </div>
             </div>

@@ -1,18 +1,18 @@
 function Where() {
   const locations = [
     {
-      title: "Addis Ababa Head Office",
+      title: "Mekelle Head Office",
       description:
         "Supports executive coordination, institutional partnerships, monitoring, compliance, and financial accountability.",
-      label: "Policy & Compliance Center",
+      label: "Head Office",
       color: "emerald",
       icon: "⌂",
     },
     {
-      title: "Tigray Regional Coordination Hub",
+      title: "Addis Ababa Sub-office",
       description:
         "Coordinates field deployment and community-focused humanitarian and development activities.",
-      label: "Field Operations",
+      label: "Sub-office",
       color: "amber",
       icon: "⌖",
     },
@@ -154,18 +154,6 @@ function Where() {
                     >
                       {location.icon}
                     </div>
-
-                    {/* Number */}
-                    <span
-                      className={`
-                        text-sm
-                        font-black
-                        ${c.iconText}
-                        opacity-50
-                      `}
-                    >
-                      0{index + 1}
-                    </span>
 
                   </div>
 

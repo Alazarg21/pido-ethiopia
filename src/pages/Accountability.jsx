@@ -7,13 +7,13 @@ function Accountability() {
   const reports = [
     {
       title: "Annual Performance Report",
-      icon: "📄",
+      icon: "ðŸ“„",
       file: "annual-performance-report.pdf",
       color: "emerald",
     },
     {
       title: "Financial Audit Report",
-      icon: "📊",
+      icon: "ðŸ“Š",
       file: null,
       color: "amber",
     },
@@ -75,7 +75,7 @@ function Accountability() {
         "_blank",
         "noopener,noreferrer"
       );
-    } catch (error) {
+    } catch {
       setPopupOpen(true);
     }
   };
@@ -190,18 +190,6 @@ function Accountability() {
                       {report.icon}
                     </div>
 
-                    {/* Number */}
-                    <span
-                      className={`
-                        text-xs
-                        font-black
-                        ${c.iconText}
-                        opacity-50
-                      `}
-                    >
-                      0{index + 1}
-                    </span>
-
                   </div>
 
                   {/* REPORT TITLE */}
@@ -263,7 +251,7 @@ function Accountability() {
                   >
                     View Report
                     <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      →
+                      â†’
                     </span>
                   </button>
 
@@ -355,7 +343,7 @@ function Accountability() {
                 hover:rotate-90
               "
             >
-              ✕
+              âœ•
             </button>
 
             {/* ICON */}
@@ -379,7 +367,7 @@ function Accountability() {
                 shadow-sm
               "
             >
-              📄
+              ðŸ“„
             </div>
 
             {/* TITLE */}

@@ -126,20 +126,6 @@ function Youth() {
                     }}
                   >
 
-                    {/* Number */}
-                    <span
-                      className={`
-                        absolute top-3 right-4 text-xs font-black
-                        ${
-                          isEmerald
-                            ? "text-emerald-200 group-hover:text-emerald-300"
-                            : "text-amber-200 group-hover:text-amber-300"
-                        }
-                      `}
-                    >
-                      0{index + 1}
-                    </span>
-
                     {/* Icon */}
                     <div
                       className={`

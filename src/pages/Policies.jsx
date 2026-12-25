@@ -150,18 +150,6 @@ function Policies() {
                       {policy.icon}
                     </div>
 
-                    {/* NUMBER */}
-                    <span
-                      className={`
-                        text-xs
-                        font-black
-                        ${c.iconText}
-                        opacity-50
-                      `}
-                    >
-                      0{index + 1}
-                    </span>
-
                   </div>
 
                   {/* TITLE */}

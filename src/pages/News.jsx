@@ -64,7 +64,7 @@ function News() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
 
       {/* ==================== LATEST NEWS ==================== */}
-      <section>
+      <section id="news-updates" className="scroll-mt-28">
         <div className="relative mb-10">
           <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
             News & Updates
@@ -175,7 +175,7 @@ function News() {
 
 
       {/* ==================== PHOTO GALLERY ==================== */}
-      <section>
+      <section id="photo-gallery" className="scroll-mt-28">
         <div className="relative mb-10">
           <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
             Our Moments
@@ -235,7 +235,7 @@ function News() {
 
 
       {/* ==================== REPORTS ==================== */}
-      <section>
+      <section id="reports-publications" className="scroll-mt-28">
         <div className="relative mb-10">
           <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
             Resources
