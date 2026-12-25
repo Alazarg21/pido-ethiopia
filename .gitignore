@@ -42,3 +42,6 @@ service-account*.json
 /auth-backup-*/
 /firebase-before-service-optimization/
 /folder-structure.txt
+
+# Firebase local cache
+.firebase/
